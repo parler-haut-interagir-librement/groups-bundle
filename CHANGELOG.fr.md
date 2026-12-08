@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=30ea29e6d5688b29b540d69cbf660a2f3402dcdf13be81a57becbc3661d75b4f -->
+<!-- phil-dev source-sha256=d1071e9718a2bf2aef3be76e49d44c28a83fb3924f1716677fd77956ddaaf7dd -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,17 @@
 Tous les changements notables de `phil/groups-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## Non publié
+
+La prochaine version est la 0.2.0-alpha.
+
+### Ajouté
+
+- Les gabarits Twig `@PhilGroups/group.html.twig` et `directory.html.twig`, avec leur propre mise en page et leurs
+  messages anglais et français dans le domaine `phil_groups` : la page montre le rôle ou le statut en attente, les
+  modules, les membres et, à qui les gère, les demandes ; l'application les rend depuis ses propres contrôleurs et met
+  ses formulaires dans le bloc `actions`.
 
 ## 0.1.0-alpha - 2026-12-02
 
