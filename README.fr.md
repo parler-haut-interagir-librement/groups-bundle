@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=c5f6563661d5e74894028e99552e5b24b9d5bde5d01f093a419f8180291af553 -->
+<!-- phil-dev source-sha256=9084a111ba84dbe354e281ebd5e6a6587b8e61bedb9f5e2c5974c05573527322 -->
 # phil/groups-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/groups-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/groups-bundle)
 
 **Animez des clubs et des équipes dans Symfony : des groupes avec visibilités, règles d'adhésion et rôles, des
 rencontres récurrentes, des présences vues par les organisateurs, des modules par groupe.**
@@ -44,6 +46,7 @@ registre des espaces de l'application.
 | Les modèles de lecture de la page et du répertoire | Implémenté et testé |
 | Dépôts Doctrine et en mémoire, événements PSR-14 | Implémenté et testé |
 | Gabarits Twig de la page et du répertoire, en anglais et en français | Implémenté et testé |
+| Pages et routes : annuaire, page, formulaires de création et de modification, adhésion, départ, approbation | Implémenté et testé |
 | Adhésion par règle, listes d'attente des rencontres | Pas écrit |
 
 ## Documentation
@@ -54,6 +57,7 @@ registre des espaces de l'application.
 | [Configuration](doc/fr/configuration.md) | Chaque option, avec un exemple. |
 | [Groupes](doc/fr/groups.md) | Visibilités, façons d'adhérer, rôles, adhésions, oublier une personne, la page et le répertoire. |
 | [Rencontres](doc/fr/meetings.md) | Planification, occurrences, fuseaux horaires, présences et leurs permissions. |
+| [Pages](doc/fr/pages.md) | Les routes, qui voit et fait quoi, les réponses, le formulaire et ses règles. |
 | [Gabarits](doc/fr/templates.md) | Les gabarits Twig de la page et du répertoire, leurs variables et leurs blocs. |
 | [Points d'extension](doc/fr/extension-points.md) | Les services à remplacer, les événements, le module à enregistrer. |
 | [Tests](doc/fr/testing.md) | Les tests du bundle, et comment tester le code qui utilise des groupes. |

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d1071e9718a2bf2aef3be76e49d44c28a83fb3924f1716677fd77956ddaaf7dd -->
+<!-- phil-dev source-sha256=6b916d332074094d2781dca7d95c6b6b2f1f4ac97b0619ca44d5b7dc0994d654 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,27 @@ Tous les changements notables de `phil/groups-bundle` seront consignés dans ce 
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.0-alpha - 2026-12-22
 
-La prochaine version est la 0.2.0-alpha.
+### Ajouté
+
+- Les pages des groupes, servies avec TwigBundle et SecurityBundle sous les routes de `config/routes.php` :
+  l'annuaire, la page d'un groupe, le formulaire qui crée ou modifie un groupe, et les formulaires pour se joindre,
+  partir et approuver une demande, chacun avec son jeton CSRF ; `phil_groups.pages` les désactive ou en fixe la mise en
+  page.
+- Un formulaire refusé revient avec la saisie et, sous chaque champ refusé, la règle qu'il enfreint ; un texte au-delà
+  de sa limite est refusé entier, jamais raccourci en un texte qui passe. Le slug `new` est réservé au formulaire.
+- Une permission refusée a sa propre page (`403`), qui dit qui peut agir et quoi faire, avec la raison de la politique
+  de création ; un changement que l'adhésion ne permet pas montre la page du groupe avec la raison (`409`).
+- Le bloc `request_actions` dans `group.html.twig`, et la variable `create_url` de `directory.html.twig`.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
+
+## 0.2.0-alpha - 2026-12-08
 
 ### Ajouté
 
