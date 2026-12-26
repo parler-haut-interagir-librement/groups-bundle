@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6b916d332074094d2781dca7d95c6b6b2f1f4ac97b0619ca44d5b7dc0994d654 -->
+<!-- phil-dev source-sha256=1a48d7e36635c65837b42865e3f29810aa7411501645b6b84b737e2efd48b53e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,36 @@
 Tous les changements notables de `phil/groups-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-26
+
+### Ajouté
+
+- Quand `phil/privacy-bundle` 0.6.4 ou plus récent est installé, `GroupsPrivacy` se joint aux demandes d'une personne :
+  l'export de ses adhésions et de ses présences, et leur effacement. `Groups::export()` donne les mêmes données à une
+  application qui ne l'a pas.
+
+### Modifié
+
+- **Rupture** : `MeetingRepositoryInterface` gagne `attendanceOfMember()`, et `GroupRepositoryInterface::membershipsOf()`
+  prend le groupe après lequel commencer et liste par groupe.
+- **Rupture** : `GroupRepositoryInterface` et `MeetingRepositoryInterface` gagnent `replaceMember()` : votre propre
+  stockage la réalise.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+
+### Corrigé
+
+- `Groups::forgetMember()` ne laisse la personne nulle part : les groupes et les rencontres qu'elle a créés, les
+  invitations qu'elle a envoyées et les présences qu'elle a notées gardaient son identifiant ; chacun nomme maintenant
+  `deleted-member`. Les adhésions au-delà des 1 000 premières sont retirées aussi.
+
+### Sécurité
+
+- Refuse `symfony/security-core` avant la 8.2.2 quand il est installé : les pages des groupes s'en servent, et les
+  versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont plus
+  acceptées. Les avis corrigés : `CVE-2026-149612`, `CVE-2026-151742` et `CVE-2026-149627`.
 
 ## 0.3.0-alpha - 2026-12-22
 

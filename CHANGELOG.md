@@ -6,6 +6,36 @@ All notable changes to `phil/groups-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-26
+
+### Added
+
+- With `phil/privacy-bundle` 0.6.4 or later installed, `GroupsPrivacy` joins the requests of a person: the export of
+  their memberships and their attendance, and their erasure. `Groups::export()` gives the same data to an application
+  without it.
+
+### Changed
+
+- **Break**: `MeetingRepositoryInterface` gains `attendanceOfMember()`, and `GroupRepositoryInterface::membershipsOf()`
+  takes the group to start after and lists by group.
+- **Break**: `GroupRepositoryInterface` and `MeetingRepositoryInterface` gain `replaceMember()`: a store of your own
+  implements it.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+
+### Fixed
+
+- `Groups::forgetMember()` leaves the person nowhere: the groups and the meetings they created, the invitations they
+  sent and the attendance they recorded kept their identifier; each now names `deleted-member`. The memberships past
+  the first 1,000 are removed too.
+
+### Security
+
+- Refuses `symfony/security-core` before 8.2.2 when installed: the pages of the groups run it, and the security releases
+  of Symfony of 2026-12-16 fix the advisories on the earlier versions, which are no longer accepted. The advisories
+  fixed: `CVE-2026-149612`, `CVE-2026-151742` and `CVE-2026-149627`.
+
 ## 0.3.0-alpha - 2026-12-22
 
 ### Added
