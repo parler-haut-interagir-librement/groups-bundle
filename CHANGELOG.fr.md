@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1a48d7e36635c65837b42865e3f29810aa7411501645b6b84b737e2efd48b53e -->
+<!-- phil-dev source-sha256=d541d90bd70c11dd7762d2abca95b5b861066de352f92556595275815711d44e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,34 @@
 Tous les changements notables de `phil/groups-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne ; elle s'arrête si deux d'entre elles ne diffèrent que par des
+espaces finales. Voir [Mise à niveau depuis 0.4](doc/fr/installation.md#mise-à-niveau-depuis-04). Sur PostgreSQL, il n'y
+a rien à exécuter.
+
+### Modifié
+
+- `doctrine/dbal` passe des dépendances de développement aux dépendances : l'écouteur des clés lit ses plateformes.
+  L'ORM l'installe déjà.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, `ann` n'a plus le rôle d'`Ann` dans un groupe, privé compris, et exporter ou effacer l'une ne
+  touche plus les adhésions, les présences et les groupes de l'autre : ces colonnes ne fixaient aucune collation, si
+  bien qu'elles ignoraient la casse et les accents. `BinaryKeysListener` leur donne `utf8mb4_bin`.
+- Ce qui est à un membre n'est jamais lu, remplacé ni enlevé sous un identifiant qui ne diffère que par des espaces
+  finales, que `utf8mb4_bin` ignore : ajouter le second des deux à un groupe lève la
+  `UniqueConstraintViolationException` de Doctrine.
+
+### Corrigé
+
+- Les pages n'ont plus de style écrit dans leur code, qu'une politique de sécurité du contenu stricte refusait : leur
+  apparence vient de `public/groups.css`, que `assets:install` publie.
+- Les pages suivent le thème sombre de la personne, et une longue adresse se coupe au lieu d'élargir une page de 320
+  pixels.
 
 ## 0.4.0-alpha - 2026-12-26
 
