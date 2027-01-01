@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d541d90bd70c11dd7762d2abca95b5b861066de352f92556595275815711d44e -->
+<!-- phil-dev source-sha256=8f873873a452d8aa6490731ce4de4c577d42cb717501376d31531789bcae6cba -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,39 @@
 Tous les changements notables de `phil/groups-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.0-alpha - 2027-01-01
+
+**À la mise à niveau** : sur toutes les bases, PostgreSQL compris, exécutez la migration que le prochain
+`doctrine:migrations:diff` écrit, après y avoir ajouté l'instruction qui remplit `joined_at`, avant que le nouveau code
+serve une page. Voir [Mise à niveau depuis 0.5](doc/fr/installation.md#mise-à-niveau-depuis-05).
+
+### Ajouté
+
+- `Membership::joinedAt()`, la date d'arrivée d'un membre, qu'un changement de rôle laisse telle quelle ; l'export d'une
+  personne la donne sous `joined_at`.
+
+### Modifié
+
+- **Rupture** : `GroupRepositoryInterface` gagne `transactional()`, `lock()` et `currentMembership()` : un magasin à
+  vous les implémente.
+- `GroupCreationPolicyInterface::refusal()` peut rendre un `TranslatableInterface`, comme le nouveau `CreationRefusal`,
+  que la page dit dans sa langue ; une politique qui rend une chaîne reste valide. Un code qui l'appelle lui-même
+  accepte les deux.
+- Exige `symfony/translation-contracts`.
+
+### Corrigé
+
+- Deux organisateurs qui partent, sont retirés ou se démettent en même temps ne laissent plus un groupe sans
+  organisateur : chaque changement d'un groupe attend l'autre et relit les rôles.
+- Créer ou supprimer un groupe se fait en entier ou pas du tout : un échec au milieu laissait un groupe sans
+  organisateur, ou sans ses rencontres.
+- Les membres d'un groupe sont listés par date d'arrivée, comme la doc le dit : un changement de rôle les envoyait à la
+  fin.
+- Deux effacements de la même personne en même temps annoncent une seule fois chaque adhésion et chaque groupe resté
+  sans organisateur.
+- La page qui refuse la création d'un groupe donne la raison dans la langue de la personne, et celle qui refuse une
+  approbation ne la répète plus en anglais. Une copie de `refused.html.twig` dans l'application reprend le changement.
 
 ## 0.5.0-alpha - 2026-12-29
 
